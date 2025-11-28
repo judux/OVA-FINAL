@@ -1,0 +1,126 @@
+<div class="game-container">
+
+    <!-- Start Screen -->
+    <div class="overlay start-screen" *ngIf="!gameStarted">
+        <div class="mission-icon">💡</div>
+        <h3>Misión: Entender cómo aprenden las máquinas</h3>
+        <p>Ayuda a la computadora a identificar patrones, etiquetar datos y clasificar objetos.</p>
+        <p class="instruction">Completa 3 actividades para entrenar tu comprensión de Machine Learning.</p>
+        <button class="start-btn" (click)="startGame()">
+            <span class="material-symbols-rounded">play_arrow</span>
+            COMENZAR ENTRENAMIENTO
+        </button>
+    </div>
+
+    <!-- Game Activities -->
+    <div *ngIf="gameStarted">
+        <!-- Activity 1: Pattern Recognition -->
+        <div class="activity-section" [class.completed]="activity1Completed">
+            <div class="activity-header">
+                <div class="activity-badge">1</div>
+                <h3>Encuentra el patrón</h3>
+            </div>
+            <p class="educational-text">Las máquinas aprenden encontrando cosas que se repiten (patrones) y cosas que
+                son
+                diferentes (anomalías). ¡Inténtalo tú!</p>
+            <p class="instruction">Haz clic en el símbolo que es diferente a los demás.</p>
+
+            <div class="pattern-grid">
+                <div *ngFor="let item of patternItems" class="pattern-item" [class.different]="item.isDifferent"
+                    [class.success]="item.state === 'success'" [class.error]="item.state === 'error'"
+                    (click)="checkPattern(item)">
+                    {{ item.symbol }}
+                </div>
+            </div>
+
+            <div class="feedback" *ngIf="activity1Completed">
+                <span class="material-symbols-rounded check-icon">check_circle</span>
+                <p>¡Correcto! Las máquinas detectan anomalías así.</p>
+            </div>
+
+            <div class="educational-footer">
+                <strong>¿Por qué esto es Machine Learning?</strong>
+                <p>Esto se llama "Reconocimiento de Patrones". La computadora analiza miles de imágenes para aprender
+                    qué es
+                    "normal" y qué es "diferente".</p>
+            </div>
+        </div>
+
+        <!-- Activity 2: Mini-CAPTCHA -->
+        <div class="activity-section" [class.completed]="activity2Completed">
+            <div class="activity-header">
+                <div class="activity-badge">2</div>
+                <h3>Entrena a la máquina</h3>
+            </div>
+            <p class="educational-text">¿Alguna vez has resuelto un CAPTCHA para demostrar que no eres un robot? En
+                realidad, ¡estás ayudando a entrenar a un robot!</p>
+            <p class="instruction">Haz clic en TODOS los vehículos para etiquetarlos.</p>
+
+            <div class="captcha-grid">
+                <div *ngFor="let item of captchaItems" class="captcha-item" [class.solved]="item.solved"
+                    [class.error]="item.selected && !item.isVehicle" (click)="checkCaptcha(item)">
+                    {{ item.symbol }}
+                    <div class="check-mark" *ngIf="item.solved">✓</div>
+                </div>
+            </div>
+
+            <div class="feedback" *ngIf="activity2Completed">
+                <span class="material-symbols-rounded check-icon">check_circle</span>
+                <p>¡Muy bien! Has etiquetado los datos correctamente.</p>
+            </div>
+
+            <div class="educational-footer">
+                <strong>¿Qué acabas de hacer?</strong>
+                <p>Esto se llama "Etiquetado de Datos". Le dices a la computadora: "Esto es un auto" y "Esto no es un
+                    auto".
+                    Así aprenden los autos autónomos a no chocar.</p>
+            </div>
+        </div>
+
+        <!-- Activity 3: Classification -->
+        <div class="activity-section" [class.completed]="activity3Completed">
+            <div class="activity-header">
+                <div class="activity-badge">3</div>
+                <h3>Clasificación Rápida</h3>
+            </div>
+            <p class="educational-text">Las máquinas son expertas en clasificar cosas en grupos. Ayuda a clasificar esta
+                fruta.</p>
+            <p class="instruction">Clasifica la imagen en la categoría correcta.</p>
+
+            <div class="classification-area">
+                <div class="target-item">🍌</div>
+                <div class="options">
+                    <button class="class-btn" [class.wrong]="classificationState === 'error'"
+                        (click)="checkClassification('apple')">
+                        Manzana
+                    </button>
+                    <button class="class-btn" [class.correct]="classificationState === 'success'"
+                        (click)="checkClassification('banana')">
+                        Banana
+                    </button>
+                </div>
+            </div>
+
+            <div class="feedback" *ngIf="activity3Completed">
+                <span class="material-symbols-rounded check-icon">check_circle</span>
+                <p>¡Exacto! Clasificar es fundamental en ML.</p>
+            </div>
+
+            <div class="educational-footer">
+                <strong>Concepto Clave: Clasificación</strong>
+                <p>La máquina toma una entrada (la imagen) y le asigna una etiqueta (el nombre). ¡Es lo que hace tu
+                    correo
+                    cuando separa el SPAM!</p>
+            </div>
+        </div>
+
+        <!-- Final Completion -->
+        <div class="completion-area" *ngIf="activity1Completed && activity2Completed && activity3Completed">
+            <button class="finish-btn" (click)="finishLevel()">
+                <span class="material-symbols-rounded">star</span>
+                Listo / Terminar Nivel
+            </button>
+        </div>
+    </div>
+
+</div>

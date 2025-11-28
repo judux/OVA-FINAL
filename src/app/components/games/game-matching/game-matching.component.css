@@ -1,0 +1,101 @@
+.game-container {
+  background-color: #f9f9f9;
+  padding: 25px;
+  border-radius: 8px;
+  border: 2px solid #ADADAD;
+}
+
+.game-container h3 {
+  color: #000000;
+  text-align: center;
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.instructions {
+  text-align: center;
+  color: #808080;
+  margin: 15px 0 25px;
+  font-weight: 500;
+}
+
+.matching-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 30px 0;
+}
+
+.cards-column h4 {
+  text-align: center;
+  color: #3498db;
+  margin: 0 0 15px 0;
+}
+
+.card {
+  padding: 15px;
+  margin: 10px 0;
+  background-color: #FFFFFF;
+  border: 3px solid #ADADAD;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-weight: 500;
+}
+
+.card:hover:not(.matched) {
+  border-color: #3498db;
+  background-color: #e8f4f8;
+  transform: translateX(-4px);
+}
+
+.card.selected {
+  border-color: #3498db;
+  background-color: #e8f4f8;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.card.matched {
+  background-color: #d4edda;
+  border-color: #27ae60;
+  cursor: default;
+  opacity: 0.7;
+}
+
+.progress {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.progress p {
+  margin: 0 0 10px 0;
+  font-weight: bold;
+  color: #000000;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 25px;
+  background-color: #FFFFFF;
+  border: 2px solid #ADADAD;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(154deg, #d52020 0%, #ffeb0a 100%);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 768px) {
+  .matching-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cards-column h4 {
+    margin-top: 15px;
+  }
+}

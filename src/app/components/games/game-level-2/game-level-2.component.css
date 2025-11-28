@@ -1,0 +1,325 @@
+.game-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.game-header h2 {
+    color: #2C3E50;
+    font-size: 28px;
+    margin-bottom: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.educational-intro {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 16px;
+}
+
+.instruction {
+    font-weight: 600;
+    color: #4A90E2;
+    font-size: 18px;
+}
+
+/* Grid Layout */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.game-card {
+    background: white;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+}
+
+.game-card:hover:not(.disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    border-color: #4A90E2;
+}
+
+.card-icon {
+    font-size: 40px;
+    color: #2C3E50;
+    transition: color 0.3s;
+}
+
+.card-name {
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+    color: #444;
+}
+
+/* States */
+.game-card.correct {
+    border-color: #4CAF50;
+    background: #f0fff4;
+    cursor: default;
+}
+
+.game-card.correct .card-icon {
+    color: #4CAF50;
+}
+
+.game-card.wrong {
+    border-color: #ff5252;
+    background: #fff5f5;
+    animation: shake 0.4s;
+}
+
+.game-card.wrong .card-icon {
+    color: #ff5252;
+}
+
+.status-indicator {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: #4CAF50;
+    animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Feedback Area */
+.feedback-area {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.feedback-area.visible {
+    opacity: 1;
+}
+
+.feedback-area.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.feedback-area.error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.feedback-area p {
+    margin: 0;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* Completion Area */
+.completion-area {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: slideUp 0.5s ease-out;
+}
+
+.finish-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    transition: all 0.2s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.finish-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    background: #43a047;
+}
+
+/* Educational Footer */
+.educational-footer {
+    background: #f8f9fa;
+    padding: 24px;
+    border-radius: 12px;
+    border-left: 4px solid #4A90E2;
+}
+
+.educational-footer h3 {
+    color: #2C3E50;
+    font-size: 18px;
+    margin-bottom: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.educational-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.educational-footer li {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.educational-footer li strong {
+    color: #2C3E50;
+}
+
+/* Mission Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    text-align: center;
+    padding: 20px;
+}
+
+.mission-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.overlay h3 {
+    font-size: 28px;
+    color: #2C3E50;
+    margin-bottom: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.overlay p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 12px;
+    max-width: 500px;
+}
+
+.overlay .instruction {
+    color: #4A90E2 !important;
+    font-weight: 600;
+    margin-bottom: 24px !important;
+}
+
+.start-btn {
+    background: #4A90E2;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    font-family: 'Poppins', sans-serif;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);
+    background: #357abd;
+}
+
+/* Animations */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

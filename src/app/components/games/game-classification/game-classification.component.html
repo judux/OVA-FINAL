@@ -1,0 +1,40 @@
+<div class="game-container">
+  <h3>Clasifica los Tipos de ML</h3>
+  <p class="instructions">Arrastra cada ejemplo a su categoría correcta</p>
+
+  <div class="classification-container">
+    <div class="items-column">
+      <h4>Ejemplos</h4>
+      <div *ngFor="let item of items" class="item">
+        <p>{{ item.text }}</p>
+        <div class="buttons">
+          <button
+            *ngFor="let category of categories"
+            class="classify-btn"
+            [class.selected]="item.classifiedCategory === category.name"
+            [class.correct]="showResults && item.correctCategory === category.name && item.classifiedCategory === category.name"
+            [class.incorrect]="showResults && item.classifiedCategory === category.name && item.correctCategory !== category.name"
+            (click)="classifyItem(item.id, category.name)"
+            [disabled]="showResults">
+            {{ category.name }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="categories-column">
+      <h4>Categorías</h4>
+      <div *ngFor="let category of categories" class="category-info">
+        <h5>{{ category.name }}</h5>
+        <p>{{ category.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showResults" class="results">
+    <p class="result-text">Resultado: {{ correctCount }}/{{ totalItems }} correctas</p>
+    <button *ngIf="correctCount < totalItems" class="retry-btn" (click)="resetGame()">
+      Intentar de nuevo
+    </button>
+  </div>
+</div>

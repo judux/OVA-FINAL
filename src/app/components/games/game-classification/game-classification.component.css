@@ -1,0 +1,149 @@
+.game-container {
+  background-color: #f9f9f9;
+  padding: 25px;
+  border-radius: 8px;
+  border: 2px solid #ADADAD;
+}
+
+.game-container h3 {
+  color: #000000;
+  text-align: center;
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.instructions {
+  text-align: center;
+  color: #808080;
+  margin: 15px 0 25px;
+  font-weight: 500;
+}
+
+.classification-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 30px 0;
+}
+
+.items-column h4, .categories-column h4 {
+  text-align: center;
+  color: #3498db;
+  margin: 0 0 15px 0;
+}
+
+.item {
+  padding: 15px;
+  margin: 10px 0;
+  background-color: #FFFFFF;
+  border: 2px solid #ADADAD;
+  border-radius: 8px;
+}
+
+.item p {
+  margin: 0 0 12px 0;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.classify-btn {
+  padding: 8px 12px;
+  font-size: 13px;
+  background-color: #e8f4f8;
+  border: 2px solid #3498db;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.classify-btn:hover:not(:disabled) {
+  background-color: #3498db;
+  color: #FFFFFF;
+}
+
+.classify-btn.selected {
+  background-color: #3498db;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.classify-btn.correct {
+  background-color: #27ae60;
+  border-color: #27ae60;
+  color: #FFFFFF;
+}
+
+.classify-btn.incorrect {
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+  color: #FFFFFF;
+}
+
+.category-info {
+  padding: 15px;
+  margin: 10px 0;
+  background-color: #FFFFFF;
+  border: 2px solid #ADADAD;
+  border-radius: 8px;
+}
+
+.category-info h5 {
+  margin: 0 0 8px 0;
+  color: #3498db;
+  font-size: 14px;
+}
+
+.category-info p {
+  margin: 0;
+  font-size: 12px;
+  color: #808080;
+}
+
+.results {
+  text-align: center;
+  padding: 20px;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.result-text {
+  margin: 0 0 15px 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.retry-btn {
+  padding: 12px 30px;
+  font-size: 14px;
+  background-color: #3498db;
+  color: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.retry-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .classification-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .categories-column h4 {
+    margin-top: 15px;
+  }
+}

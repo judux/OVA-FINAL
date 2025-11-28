@@ -1,0 +1,115 @@
+<div class="game-container">
+
+    <div class="game-header">
+        <h2>Oráculo de Datos 🔮</h2>
+        <p class="educational-intro">
+            Eres un científico de datos junior. Usa los datos del pasado para predecir el futuro y tomar las mejores
+            decisiones.
+            ¡Las máquinas hacen esto todo el tiempo!
+        </p>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="overlay start-screen" *ngIf="!gameStarted && !levelCompleted">
+        <div class="oracle-icon">📊</div>
+        <h3>Misión: Predecir y Decidir</h3>
+        <p>Verás gráficas con datos del pasado. Tu trabajo es identificar la tendencia y tomar la mejor decisión.</p>
+        <p class="instruction">¿Los datos suben? ¿Bajan? ¿Se mantienen? ¡Tú decides!</p>
+        <button class="start-btn" (click)="startGame()">
+            <span class="material-symbols-rounded">play_arrow</span>
+            COMENZAR ANÁLISIS
+        </button>
+    </div>
+
+    <!-- Game Area -->
+    <div class="game-area" *ngIf="gameStarted && !levelCompleted">
+
+        <div class="progress-info">
+            <div class="stat">
+                <span class="label">Ronda</span>
+                <span class="value">{{ currentRoundIndex + 1 }} / {{ totalRounds }}</span>
+            </div>
+            <div class="stat">
+                <span class="label">Aciertos</span>
+                <span class="value">{{ correctRounds }} / {{ targetCorrect }}</span>
+            </div>
+            <div class="stat">
+                <span class="label">Puntos</span>
+                <span class="value">{{ score }}</span>
+            </div>
+        </div>
+
+        <div class="scenario-card">
+            <h3>{{ currentRound.scenario }}</h3>
+            <p class="scenario-instruction">Analiza los datos y predice qué deberías hacer:</p>
+
+            <!-- Bar Chart -->
+            <div class="chart-container">
+                <div class="chart">
+                    <div *ngFor="let point of currentRound.data" class="bar-wrapper">
+                        <div class="bar" [style.height.%]="getBarHeight(point.value)">
+                            <span class="bar-value">{{ point.value }}</span>
+                        </div>
+                        <span class="bar-label">{{ point.label }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decision Options -->
+            <div class="options-container" *ngIf="!showFeedback">
+                <h4>¿Qué decisión tomarías?</h4>
+                <div class="options-grid">
+                    <button *ngFor="let option of currentRound.options" class="decision-btn"
+                        [class.selected]="selectedOption === option.value" (click)="selectOption(option)">
+                        {{ option.label }}
+                    </button>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div class="feedback-box" *ngIf="showFeedback" [class.correct]="feedbackCorrect"
+                [class.wrong]="!feedbackCorrect">
+                <span class="material-symbols-rounded feedback-icon">
+                    {{ feedbackCorrect ? 'check_circle' : 'cancel' }}
+                </span>
+                <p>{{ feedbackMessage }}</p>
+                <div class="points-earned" *ngIf="feedbackCorrect">+60 puntos</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Victory Screen -->
+    <div class="overlay victory-screen" *ngIf="levelCompleted">
+        <span class="material-symbols-rounded victory-icon">emoji_events</span>
+        <h3>¡Oráculo Junior Certificado!</h3>
+        <p>Has demostrado que puedes analizar datos y tomar decisiones inteligentes.</p>
+        <div class="final-stats">
+            <div class="stat-item">
+                <span class="stat-label">Aciertos</span>
+                <span class="stat-value">{{ correctRounds }} / {{ totalRounds }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Puntos Totales</span>
+                <span class="stat-value">{{ score }}</span>
+            </div>
+        </div>
+        <button class="finish-btn" (click)="finishLevel()">
+            <span class="material-symbols-rounded">star</span>
+            TERMINAR NIVEL
+        </button>
+    </div>
+
+    <!-- Educational Footer -->
+    <div class="educational-footer" *ngIf="gameStarted">
+        <h3>Concepto técnico: Predicción y Regresión</h3>
+        <p>
+            En Machine Learning, los algoritmos analizan datos históricos para encontrar <strong>tendencias</strong> y
+            hacer <strong>predicciones</strong>.
+            Esto se llama <strong>regresión</strong> cuando predecimos valores numéricos, y
+            <strong>clasificación</strong> cuando predecimos categorías.
+            ¡Tú acabas de hacer ambas cosas!
+        </p>
+    </div>
+
+</div>

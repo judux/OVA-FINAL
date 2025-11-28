@@ -1,0 +1,66 @@
+<div class="game-container">
+
+    <!-- Start Screen -->
+    <div class="overlay start-screen" *ngIf="!gameStarted">
+        <div class="mission-icon">👁️</div>
+        <h3>Misión: Descubrir la IA Oculta</h3>
+        <p>Encuentra dónde se esconde la inteligencia artificial en tu teléfono, en internet y en el mundo real.</p>
+        <p class="instruction">Haz clic en todos los objetos que usan Machine Learning.</p>
+        <button class="start-btn" (click)="startGame()">
+            <span class="material-symbols-rounded">play_arrow</span>
+            COMENZAR BÚSQUEDA
+        </button>
+    </div>
+
+    <!-- Game Content -->
+    <div *ngIf="gameStarted">
+        <div class="game-header">
+            <h2>Detector ML</h2>
+            <p class="educational-intro">
+                Aquí aprenderás cómo las máquinas clasifican cosas. Tú tienes que decidir qué objetos usan Machine
+                Learning.
+                Igual que tú, las máquinas aprenden a reconocer patrones para tomar decisiones.
+            </p>
+            <p class="instruction">¡Haz clic solo en los que tengan inteligencia artificial!</p>
+        </div>
+
+        <div class="cards-grid">
+            <div *ngFor="let item of items" class="game-card" [class.correct]="item.state === 'correct'"
+                [class.wrong]="item.state === 'wrong'" [class.disabled]="levelCompleted" (click)="onItemClick(item)">
+                <span class="material-symbols-rounded card-icon">{{ item.icon }}</span>
+                <span class="card-name">{{ item.name }}</span>
+
+                <div class="status-indicator" *ngIf="item.state === 'correct'">
+                    <span class="material-symbols-rounded">check_circle</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="feedback-area" [class.visible]="feedbackMessage" [ngClass]="feedbackType">
+            <p>{{ feedbackMessage }}</p>
+        </div>
+
+        <div class="completion-area" *ngIf="levelCompleted">
+            <button class="finish-btn" (click)="finishLevel()">
+                <span class="material-symbols-rounded">star</span>
+                TERMINAR NIVEL
+            </button>
+        </div>
+
+        <div class="educational-footer">
+            <h3>Concepto técnico</h3>
+            <ul>
+                <li><strong>Clasificación binaria:</strong> Decidir si algo pertenece a una categoría o no (usa ML / no
+                    usa
+                    ML).</li>
+                <li><strong>Generalización:</strong> Los modelos aprenden a decidir cosas que no han visto antes, como
+                    tú
+                    con los distractores.</li>
+                <li><strong>Etiquetado de datos:</strong> Cuando marcas los elementos correctos, estás "etiquetando
+                    datos",
+                    igual que en proyectos reales de IA.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>

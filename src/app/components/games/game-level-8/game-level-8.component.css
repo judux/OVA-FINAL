@@ -1,0 +1,504 @@
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.game-header h2 {
+    color: #2C3E50;
+    font-size: 32px;
+    margin-bottom: 12px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.educational-intro {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Overlays */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.city-icon,
+.city-result-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.overlay h3 {
+    font-size: 28px;
+    color: #2C3E50;
+    margin-bottom: 16px;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+.overlay p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 12px;
+    max-width: 600px;
+    text-align: center;
+}
+
+.instruction {
+    color: #4A90E2 !important;
+    font-weight: 600;
+    margin-bottom: 24px !important;
+}
+
+/* Buttons */
+.start-btn,
+.finish-btn,
+.retry-btn {
+    background: #4A90E2;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    font-family: 'Poppins', sans-serif;
+}
+
+.start-btn:hover,
+.finish-btn:hover,
+.retry-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);
+    background: #357abd;
+}
+
+.finish-btn {
+    background: #4CAF50;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.finish-btn:hover {
+    background: #43a047;
+    box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+}
+
+.victory-icon {
+    font-size: 80px;
+    color: #F4A460;
+    margin-bottom: 20px;
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Progress Header */
+.progress-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.progress-header h3 {
+    color: #2C3E50;
+    font-size: 24px;
+    margin-bottom: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.scores-mini {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+.score-item {
+    background: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid #e0e0e0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Sectors Grid */
+.sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.sector-card {
+    background: white;
+    border: 3px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.sector-card:hover {
+    border-color: #4A90E2;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.sector-card.completed {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sector-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.sector-card h4 {
+    color: #2C3E50;
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.status-badge {
+    display: inline-block;
+    background: #4CAF50;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Sector Header */
+.sector-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.sector-icon-large {
+    font-size: 80px;
+    margin-bottom: 16px;
+}
+
+.sector-header h3 {
+    color: #2C3E50;
+    font-size: 28px;
+    margin-bottom: 8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.sector-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* Technologies Grid */
+.technologies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.tech-card {
+    background: white;
+    border: 3px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tech-card:hover {
+    border-color: #4A90E2;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.tech-card h4 {
+    color: #2C3E50;
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.tech-description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* Tech Stats */
+.tech-stats {
+    margin-bottom: 16px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 100px;
+}
+
+.stat-bar {
+    flex: 1;
+    height: 12px;
+    background: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.stat-fill.innovation {
+    background: linear-gradient(90deg, #FF6B6B, #FF8E53);
+}
+
+.stat-fill.ethics {
+    background: linear-gradient(90deg, #4A90E2, #5ba3f5);
+}
+
+.stat-fill.safety {
+    background: linear-gradient(90deg, #4CAF50, #66BB6A);
+}
+
+/* Benefits and Risks */
+.benefits-risks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.benefits,
+.risks {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.benefits {
+    background: #e8f5e9;
+    border: 1px solid #4CAF50;
+}
+
+.risks {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+}
+
+.benefits strong,
+.risks strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.benefits ul,
+.risks ul {
+    margin: 0;
+    padding-left: 16px;
+}
+
+.benefits li,
+.risks li {
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+/* Results */
+.final-scores {
+    width: 100%;
+    max-width: 600px;
+    margin: 24px 0;
+}
+
+.score-category {
+    display: grid;
+    grid-template-columns: 40px 100px 1fr 80px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.category-icon {
+    font-size: 24px;
+    text-align: center;
+}
+
+.category-label {
+    font-weight: 600;
+    color: #2C3E50;
+}
+
+.category-bar {
+    height: 24px;
+    background: #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.category-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.category-value {
+    font-weight: 700;
+    color: #2C3E50;
+    text-align: right;
+}
+
+.total-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 32px 0;
+}
+
+.total-score .score-label {
+    font-size: 16px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.total-score .score-value {
+    font-size: 48px;
+    font-weight: 700;
+    color: #4A90E2;
+    font-family: 'Poppins', sans-serif;
+}
+
+.result-message {
+    max-width: 500px;
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 24px !important;
+    text-align: center;
+}
+
+.final-score-display {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 24px 0;
+}
+
+.final-score-display .label {
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.final-score-display .value {
+    font-size: 40px;
+    font-weight: 700;
+    color: #4A90E2;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Educational Footer */
+.educational-footer {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #2C3E50;
+    margin-top: 24px;
+}
+
+.educational-footer h3 {
+    color: #2C3E50;
+    font-size: 18px;
+    margin-bottom: 12px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.educational-footer p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sectors-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .technologies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits-risks {
+        grid-template-columns: 1fr;
+    }
+
+    .score-category {
+        grid-template-columns: 30px 80px 1fr 60px;
+        gap: 8px;
+    }
+}

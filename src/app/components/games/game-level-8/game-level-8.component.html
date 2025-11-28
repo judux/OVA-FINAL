@@ -1,0 +1,184 @@
+<div class="game-container">
+
+    <div class="game-header">
+        <h2>Constructor del Futuro IA 🌆</h2>
+        <p class="educational-intro">
+            Construye una ciudad del futuro eligiendo tecnologías de IA para cada sector.
+            Cada decisión afecta la innovación, ética y seguridad de tu ciudad.
+        </p>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="overlay start-screen" *ngIf="!gameStarted && !levelCompleted">
+        <div class="city-icon">🏙️</div>
+        <h3>Misión: Arquitecto del Futuro</h3>
+        <p>Deberás elegir tecnologías de IA para 4 sectores clave de tu ciudad.</p>
+        <p class="instruction">Balancea innovación, ética y seguridad para crear la ciudad perfecta.</p>
+        <button class="start-btn" (click)="startGame()">
+            <span class="material-symbols-rounded">play_arrow</span>
+            CONSTRUIR CIUDAD
+        </button>
+    </div>
+
+    <!-- Sector Selection -->
+    <div class="game-area" *ngIf="gameStarted && showSectorSelection && !showResults">
+        <div class="progress-header">
+            <h3>Selecciona un Sector ({{ currentSectorIndex + 1 }} / {{ sectors.length }})</h3>
+            <div class="scores-mini">
+                <div class="score-item"><span>💡</span> {{ totalInnovation }}</div>
+                <div class="score-item"><span>⚖️</span> {{ totalEthics }}</div>
+                <div class="score-item"><span>🛡️</span> {{ totalSafety }}</div>
+            </div>
+        </div>
+
+        <div class="sectors-grid">
+            <div *ngFor="let sector of getAvailableSectors()" class="sector-card" [class.completed]="sector.completed"
+                (click)="selectSector(sector)">
+                <div class="sector-icon">{{ sector.icon }}</div>
+                <h4>{{ sector.name }}</h4>
+                <span class="status-badge" *ngIf="sector.completed">✓ Completado</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Selection -->
+    <div class="game-area" *ngIf="gameStarted && showTechSelection && !showResults">
+        <div class="sector-header">
+            <div class="sector-icon-large">{{ currentSector?.icon }}</div>
+            <h3>{{ currentSector?.name }}</h3>
+            <p>Elige una tecnología de IA para este sector</p>
+        </div>
+
+        <div class="technologies-grid">
+            <div *ngFor="let tech of currentSector?.technologies" class="tech-card" (click)="selectTechnology(tech)">
+                <h4>{{ tech.name }}</h4>
+                <p class="tech-description">{{ tech.description }}</p>
+
+                <div class="tech-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">💡 Innovación:</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill innovation" [style.width.%]="tech.innovationScore"></div>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">⚖️ Ética:</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill ethics" [style.width.%]="tech.ethicsScore"></div>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">🛡️ Seguridad:</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill safety" [style.width.%]="tech.safetyScore * 5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benefits-risks">
+                    <div class="benefits">
+                        <strong>✅ Beneficios:</strong>
+                        <ul>
+                            <li *ngFor="let benefit of tech.benefits">{{ benefit }}</li>
+                        </ul>
+                    </div>
+                    <div class="risks">
+                        <strong>⚠️ Riesgos:</strong>
+                        <ul>
+                            <li *ngFor="let risk of tech.risks">{{ risk }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="overlay results-screen" *ngIf="showResults && !levelCompleted">
+        <div class="city-result-icon">{{ finalScore >= 80 ? '🌟' : finalScore >= 50 ? '🏙️' : '⚠️' }}</div>
+        <h3>{{ finalTitle }}</h3>
+
+        <div class="final-scores">
+            <div class="score-category">
+                <span class="category-icon">💡</span>
+                <span class="category-label">Innovación</span>
+                <div class="category-bar">
+                    <div class="category-fill innovation"
+                        [style.width.%]="(totalInnovation / (sectors.length * 40)) * 100"></div>
+                </div>
+                <span class="category-value">{{ (totalInnovation / (sectors.length * 40) * 40) | number:'1.0-0' }} /
+                    40</span>
+            </div>
+
+            <div class="score-category">
+                <span class="category-icon">⚖️</span>
+                <span class="category-label">Ética</span>
+                <div class="category-bar">
+                    <div class="category-fill ethics" [style.width.%]="(totalEthics / (sectors.length * 40)) * 100">
+                    </div>
+                </div>
+                <span class="category-value">{{ (totalEthics / (sectors.length * 40) * 40) | number:'1.0-0' }} /
+                    40</span>
+            </div>
+
+            <div class="score-category">
+                <span class="category-icon">🛡️</span>
+                <span class="category-label">Seguridad</span>
+                <div class="category-bar">
+                    <div class="category-fill safety" [style.width.%]="(totalSafety / (sectors.length * 20)) * 100">
+                    </div>
+                </div>
+                <span class="category-value">{{ (totalSafety / (sectors.length * 20) * 20) | number:'1.0-0' }} /
+                    20</span>
+            </div>
+        </div>
+
+        <div class="total-score">
+            <span class="score-label">Índice Futuro Seguro</span>
+            <span class="score-value">{{ finalScore }} / 100</span>
+        </div>
+
+        <p class="result-message" *ngIf="finalScore >= 80">
+            ¡Excelente! Has creado una ciudad innovadora, ética y segura.
+        </p>
+        <p class="result-message" *ngIf="finalScore < 80 && finalScore >= 50">
+            Buen intento, pero necesitas balancear mejor innovación, ética y seguridad.
+        </p>
+        <p class="result-message" *ngIf="finalScore < 50">
+            Tu ciudad necesita más trabajo. Intenta equilibrar los tres pilares.
+        </p>
+
+        <button class="retry-btn" *ngIf="finalScore < 80" (click)="restartGame()">
+            <span class="material-symbols-rounded">refresh</span>
+            Intentar de Nuevo
+        </button>
+    </div>
+
+    <!-- Victory Screen -->
+    <div class="overlay victory-screen" *ngIf="levelCompleted">
+        <span class="material-symbols-rounded victory-icon">emoji_events</span>
+        <h3>¡{{ finalTitle }}!</h3>
+        <p>Has construido una ciudad del futuro responsable y avanzada.</p>
+        <div class="final-score-display">
+            <span class="label">Índice Final</span>
+            <span class="value">{{ finalScore }} / 100</span>
+        </div>
+        <button class="finish-btn" (click)="finishLevel()">
+            <span class="material-symbols-rounded">star</span>
+            TERMINAR NIVEL
+        </button>
+    </div>
+
+    <!-- Educational Footer -->
+    <div class="educational-footer" *ngIf="gameStarted && !showResults">
+        <h3>Concepto técnico: Futuro y Ética de la IA</h3>
+        <p>
+            El futuro de la IA incluye tecnologías como <strong>Deep Learning</strong>, <strong>IA Generativa</strong>,
+            <strong>Edge Computing</strong> y <strong>IA Explicable</strong>. Pero también debemos considerar la
+            <strong>ética</strong>:
+            privacidad, sesgo, seguridad y transparencia. ¡Tú acabas de tomar decisiones como un verdadero arquitecto de
+            IA!
+        </p>
+    </div>
+
+</div>

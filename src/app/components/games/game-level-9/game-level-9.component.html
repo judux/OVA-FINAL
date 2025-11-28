@@ -1,0 +1,164 @@
+<div class="game-container">
+
+    <div class="game-header">
+        <h2>Desafío Maestro de ML 🎓</h2>
+        <p class="educational-intro">
+            Examen final: 10 preguntas que evalúan todo lo que aprendiste sobre Machine Learning.
+            ¡Demuestra que eres un experto!
+        </p>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="overlay start-screen" *ngIf="!gameStarted && !levelCompleted">
+        <div class="exam-icon">📚</div>
+        <h3>Examen Final: Maestro de ML</h3>
+        <p>Responde 10 preguntas desafiantes sobre Machine Learning.</p>
+        <div class="exam-info">
+            <div class="info-item">
+                <span class="info-icon">📝</span>
+                <span>10 Preguntas</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">⭐</span>
+                <span>10 puntos cada una</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🎯</span>
+                <span>Necesitas 80+ para aprobar</span>
+            </div>
+        </div>
+        <p class="instruction">Lee cada pregunta con atención. ¡Piensa bien antes de responder!</p>
+        <button class="start-btn" (click)="startGame()">
+            <span class="material-symbols-rounded">play_arrow</span>
+            COMENZAR EXAMEN
+        </button>
+    </div>
+
+    <!-- Question Screen -->
+    <div class="game-area" *ngIf="gameStarted && showQuestion && !showResults">
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-text">
+                Pregunta {{ currentQuestionIndex + 1 }} de {{ questions.length }}
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+            </div>
+            <div class="score-display">
+                Puntuación: {{ totalScore }} / {{ maxScore }}
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card" *ngIf="currentQuestion">
+            <div class="category-badge">{{ currentQuestion.category }}</div>
+            <h3 class="question-text">{{ currentQuestion.question }}</h3>
+
+            <!-- Options -->
+            <div class="options-container">
+                <button *ngFor="let option of currentQuestion.options" class="option-btn"
+                    [class.selected]="currentQuestion.selectedAnswer === option.label"
+                    [class.correct]="showFeedback && option.isCorrect"
+                    [class.wrong]="showFeedback && currentQuestion.selectedAnswer === option.label && !option.isCorrect"
+                    [disabled]="currentQuestion.answered" (click)="selectAnswer(option)">
+                    <span class="option-label">{{ option.label }}</span>
+                    <span class="option-text">{{ option.text }}</span>
+                    <span class="option-icon" *ngIf="showFeedback && option.isCorrect">✓</span>
+                    <span class="option-icon wrong-icon"
+                        *ngIf="showFeedback && currentQuestion.selectedAnswer === option.label && !option.isCorrect">✗</span>
+                </button>
+            </div>
+
+            <!-- Feedback -->
+            <div class="feedback-box" *ngIf="showFeedback" [class.correct]="feedbackCorrect"
+                [class.wrong]="!feedbackCorrect">
+                <span class="material-symbols-rounded feedback-icon">
+                    {{ feedbackCorrect ? 'check_circle' : 'cancel' }}
+                </span>
+                <p>{{ feedbackMessage }}</p>
+                <div class="points-display" *ngIf="feedbackCorrect">+10 puntos</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Results Screen -->
+    <div class="overlay results-screen" *ngIf="showResults && !levelCompleted">
+        <div class="result-icon">{{ totalScore >= targetScore ? '🏆' : totalScore >= 60 ? '📖' : '📝' }}</div>
+        <h3>{{ getTitle() }}</h3>
+
+        <div class="final-score-card">
+            <div class="score-circle">
+                <svg width="200" height="200">
+                    <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="12" />
+                    <circle cx="100" cy="100" r="90" fill="none" stroke="#4A90E2" stroke-width="12"
+                        [attr.stroke-dasharray]="565.48"
+                        [attr.stroke-dashoffset]="565.48 - (565.48 * totalScore / maxScore)"
+                        transform="rotate(-90 100 100)" />
+                </svg>
+                <div class="score-text">
+                    <span class="score-number">{{ totalScore }}</span>
+                    <span class="score-max">/ {{ maxScore }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-summary">
+            <div class="summary-item">
+                <span class="summary-label">Preguntas Correctas:</span>
+                <span class="summary-value">{{ totalScore / 10 }} / {{ questions.length }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Porcentaje:</span>
+                <span class="summary-value">{{ totalScore }}%</span>
+            </div>
+        </div>
+
+        <p class="result-message" *ngIf="totalScore >= 80">
+            ¡Felicitaciones! Has demostrado un excelente dominio de Machine Learning.
+            Estás listo para seguir aprendiendo conceptos más avanzados.
+        </p>
+        <p class="result-message" *ngIf="totalScore >= 60 && totalScore < 80">
+            ¡Buen trabajo! Tienes una base sólida, pero revisa los temas donde tuviste dudas.
+        </p>
+        <p class="result-message" *ngIf="totalScore < 60">
+            Sigue practicando. Revisa los niveles anteriores para reforzar los conceptos.
+        </p>
+
+        <button class="retry-btn" *ngIf="totalScore < 80" (click)="restartExam()">
+            <span class="material-symbols-rounded">refresh</span>
+            Reintentar Examen
+        </button>
+    </div>
+
+    <!-- Victory Screen -->
+    <div class="overlay victory-screen" *ngIf="levelCompleted">
+        <span class="material-symbols-rounded victory-icon">emoji_events</span>
+        <h3>¡Experto en Machine Learning Junior!</h3>
+        <p>Has completado exitosamente el curso de Machine Learning.</p>
+        <div class="certificate-preview">
+            <div class="certificate-header">🎓 CERTIFICADO 🎓</div>
+            <div class="certificate-body">
+                <p>Se certifica que has completado</p>
+                <h4>Introducción a Machine Learning</h4>
+                <p>con una puntuación de</p>
+                <div class="certificate-score">{{ totalScore }}%</div>
+            </div>
+        </div>
+        <button class="finish-btn" (click)="finishLevel()">
+            <span class="material-symbols-rounded">star</span>
+            TERMINAR CURSO
+        </button>
+    </div>
+
+    <!-- Educational Footer -->
+    <div class="educational-footer" *ngIf="gameStarted && showQuestion">
+        <h3>💡 Consejo</h3>
+        <p>
+            Lee cada pregunta cuidadosamente y piensa en los conceptos que aprendiste.
+            Las tres opciones pueden parecer correctas, pero solo una demuestra comprensión profunda.
+        </p>
+    </div>
+
+</div>

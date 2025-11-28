@@ -1,0 +1,29 @@
+<div class="levels-container">
+  <header class="levels-header">
+    <button class="reset-button" (click)="resetProgress()">
+      <span class="material-symbols-rounded">refresh</span>
+      Reiniciar
+    </button>
+    <h1>Machine Learning Explicado para Niños</h1>
+
+    <div class="info-card">
+      <p class="info-text">
+        Descubrirás cómo las computadoras pueden aprender y tomar decisiones inteligentes.
+        Completa todos los niveles para convertirte en un experto en Machine Learning.
+      </p>
+    </div>
+  </header>
+
+  <div class="progress-section">
+    <div class="progress-container">
+      <div class="progress-bar" [style.width.%]="progressPercentage"></div>
+    </div>
+    <p class="progress-text">{{ progressPercentage }}% completado</p>
+  </div>
+
+  <div class="levels-grid" *ngIf="maxUnlocked$ | async as maxUnlocked">
+    <app-level-card *ngFor="let level of levels" [level]="level" [isUnlocked]="isLevelUnlocked(level.id, maxUnlocked)"
+      (levelClicked)="onLevelClick($event, maxUnlocked)">
+    </app-level-card>
+  </div>
+</div>

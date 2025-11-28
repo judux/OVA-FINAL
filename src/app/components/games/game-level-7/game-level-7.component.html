@@ -1,0 +1,171 @@
+<div class="game-container">
+
+    <div class="game-header">
+        <h2>Laboratorio de Datos PRO 🧪</h2>
+        <p class="educational-intro">
+            Eres un científico de datos profesional. Limpia y prepara el dataset para entrenar un modelo de IA.
+            ¡Cada decisión afecta el rendimiento final!
+        </p>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="overlay start-screen" *ngIf="!gameStarted && !levelCompleted">
+        <div class="lab-icon">🔬</div>
+        <h3>Misión: Preparar Dataset Perfecto</h3>
+        <p>Tendrás que limpiar datos, eliminar ruido y outliers, y elegir el modelo correcto.</p>
+        <p class="instruction">Usa tu energía sabiamente. ¡Cada acción cuenta!</p>
+        <button class="start-btn" (click)="startGame()">
+            <span class="material-symbols-rounded">play_arrow</span>
+            INICIAR LABORATORIO
+        </button>
+    </div>
+
+    <!-- Model Selection -->
+    <div class="overlay model-selection" *ngIf="gameStarted && showModelSelection">
+        <h3>Selecciona tu Modelo de IA</h3>
+        <div class="models-grid">
+            <div *ngFor="let model of models" class="model-card" (click)="selectModel(model)">
+                <h4>{{ model.name }}</h4>
+                <p>{{ model.description }}</p>
+                <div class="model-stats">
+                    <div class="stat-row">
+                        <span>Tolerancia al ruido:</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill" [style.width.%]="model.noiseTolerance * 100"></div>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <span>Recompensa:</span>
+                        <span class="multiplier">x{{ model.rewardMultiplier }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Area -->
+    <div class="game-area" *ngIf="gameStarted && !showModelSelection && !levelCompleted">
+
+        <!-- Energy and Stats -->
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="label">Energía</span>
+                <div class="energy-bar">
+                    <div class="energy-fill" [style.width.%]="getEnergyPercentage()"></div>
+                    <span class="energy-text">{{ energy }} / {{ maxEnergy }}</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="label">Modelo</span>
+                <span class="value">{{ selectedModel?.name }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Calidad Datos</span>
+                <span class="value">{{ getDataQuality() }}</span>
+            </div>
+        </div>
+
+        <!-- Dataset Table -->
+        <div class="dataset-section">
+            <h3>Dataset ({{ dataset.length }} registros)</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Feature 1</th>
+                            <th>Feature 2</th>
+                            <th>Feature 3</th>
+                            <th>Label</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let row of dataset"
+                            [class.has-missing]="row.feature1 === null || row.feature2 === null"
+                            [class.has-outlier]="row.isOutlier" [class.has-noise]="row.hasNoise">
+                            <td>{{ row.id }}</td>
+                            <td>{{ row.feature1 !== null ? row.feature1 : '❌' }}</td>
+                            <td>{{ row.feature2 !== null ? row.feature2 : '❌' }}</td>
+                            <td>{{ row.feature3 }}</td>
+                            <td>{{ row.label }}</td>
+                            <td>
+                                <span *ngIf="row.feature1 === null || row.feature2 === null"
+                                    class="badge missing">Faltante</span>
+                                <span *ngIf="row.isOutlier" class="badge outlier">Outlier</span>
+                                <span *ngIf="row.hasNoise" class="badge noise">Ruido</span>
+                                <span
+                                    *ngIf="!row.hasNoise && !row.isOutlier && row.feature1 !== null && row.feature2 !== null"
+                                    class="badge clean">Limpio</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Actions Panel -->
+        <div class="actions-panel">
+            <h3>Acciones Disponibles</h3>
+            <div class="actions-grid">
+                <button *ngFor="let action of actions" class="action-btn" [class.disabled]="energy < action.cost"
+                    (click)="applyAction(action)">
+                    <span class="material-symbols-rounded">{{ action.icon }}</span>
+                    <span class="action-name">{{ action.name }}</span>
+                    <span class="action-cost">⚡ {{ action.cost }}</span>
+                </button>
+            </div>
+            <button class="train-btn" (click)="trainModel()" [disabled]="energy === 0">
+                <span class="material-symbols-rounded">psychology</span>
+                ENTRENAR MODELO
+            </button>
+        </div>
+
+        <!-- Results -->
+        <div class="results-panel" *ngIf="showResults">
+            <div class="result-card" [class.success]="modelScore >= targetScore"
+                [class.fail]="modelScore < targetScore">
+                <span class="material-symbols-rounded result-icon">
+                    {{ modelScore >= targetScore ? 'check_circle' : 'error' }}
+                </span>
+                <h3>Resultado del Entrenamiento</h3>
+                <div class="score-display">
+                    <span class="score-value">{{ modelScore | number:'1.0-0' }}</span>
+                    <span class="score-label">/ 100</span>
+                </div>
+                <p>{{ resultMessage }}</p>
+                <button *ngIf="modelScore < targetScore && energy > 0" class="retry-btn" (click)="resetRound()">
+                    Seguir Limpiando
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Victory Screen -->
+    <div class="overlay victory-screen" *ngIf="levelCompleted">
+        <span class="material-symbols-rounded victory-icon">emoji_events</span>
+        <h3>¡Maestro del Dataset!</h3>
+        <p>Has preparado un dataset perfecto y entrenado un modelo de alto rendimiento.</p>
+        <div class="final-score">
+            <span class="label">Score Final</span>
+            <span class="value">{{ modelScore | number:'1.0-0' }} / 100</span>
+        </div>
+        <button class="finish-btn" (click)="finishLevel()">
+            <span class="material-symbols-rounded">star</span>
+            TERMINAR NIVEL
+        </button>
+    </div>
+
+    <!-- Educational Footer -->
+    <div class="educational-footer" *ngIf="gameStarted && !showModelSelection">
+        <h3>Concepto técnico: Preparación de Datos</h3>
+        <p>
+            En Machine Learning, la <strong>preparación de datos</strong> es crucial. Los datos sucios (con valores
+            faltantes, ruido, outliers)
+            reducen la precisión del modelo. Los científicos de datos pasan el 80% de su tiempo limpiando datos.
+            ¡Tú acabas de experimentar este proceso!
+        </p>
+    </div>
+
+</div>

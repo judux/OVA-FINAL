@@ -1,0 +1,22 @@
+<div id="intro-screen">
+  <!-- Overlay that shows the animated OVA logo first -->
+  <div id="ova-overlay">
+    <div id="ova-text">OVA</div>
+  </div>
+
+  <!-- Main content (hidden while overlay is active) -->
+  <div class="content-inner" aria-hidden="true">
+    <div id="credits">
+      <p class="credit-name">Creado por Johan Sánchez</p>
+      <div class="logos single-logo">
+             <img [src]="imageSrc" alt="Universidad de Nariño" class="combined-logo"
+               (error)="onImageError()">
+      </div>
+    </div>
+
+    <button (click)="startGame()" class="start-button">
+      <span class="material-symbols-rounded">play_arrow</span>
+      Comenzar
+    </button>
+  </div>
+</div>

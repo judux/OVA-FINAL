@@ -1,0 +1,118 @@
+<div class="game-container">
+
+    <div class="game-header">
+        <h2>Pixel Detective 🔍</h2>
+        <p class="educational-intro">
+            Las máquinas ven imágenes como una cuadrícula de píxeles (puntos de color).
+            Ayuda al robot a identificar objetos revelando pistas en la imagen pixelada.
+        </p>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="overlay start-screen" *ngIf="!gameStarted">
+        <div class="pixel-icon">🖼️</div>
+        <h3>Misión: Entrenar la Visión del Robot</h3>
+        <p>Revelarás pistas de una imagen pixelada para ayudar al robot a reconocer qué objeto es.</p>
+        <p class="instruction">Cada pista te muestra detalles importantes: colores, bordes, formas.</p>
+        <button class="start-btn" (click)="startGame()">
+            <span class="material-symbols-rounded">play_arrow</span>
+            COMENZAR ENTRENAMIENTO
+        </button>
+    </div>
+
+    <!-- Game Area -->
+    <div class="game-area" *ngIf="gameStarted && !levelCompleted">
+
+        <div class="progress-bar">
+            <div class="progress-label">Progreso: {{ score }} / {{ targetScore }}</div>
+            <div class="progress-fill" [style.width.%]="(score / targetScore) * 100"></div>
+        </div>
+
+        <div class="challenge-container">
+
+            <!-- Original Image (Hidden) -->
+            <div class="image-section">
+                <h3>Imagen Original (Oculta)</h3>
+                <div class="original-image blurred">
+                    <span class="emoji-large">{{ currentChallenge.emoji }}</span>
+                </div>
+            </div>
+
+            <!-- Pixelated Grid -->
+            <div class="image-section">
+                <h3>Vista del Robot (Píxeles)</h3>
+                <div class="pixel-grid"
+                    [style.grid-template-columns]="'repeat(' + currentChallenge.gridSize + ', 1fr)'">
+                    <div *ngFor="let row of currentChallenge.pixelData; let i = index">
+                        <div *ngFor="let pixel of row; let j = index" class="pixel-cell"
+                            [class.has-clue]="isClueRevealed(i, j)" [style.opacity]="pixel ? '0.3' : '0.1'">
+                            <span *ngIf="pixel && isClueRevealed(i, j)">{{ pixel }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Clues Section -->
+        <div class="clues-section">
+            <h3>Pistas Disponibles</h3>
+            <div class="clues-grid">
+                <button *ngFor="let clue of currentChallenge.clues" class="clue-btn"
+                    [class.revealed]="isClueRevealed(clue.row, clue.col)" (click)="revealClue(clue)">
+                    <span class="material-symbols-rounded">lightbulb</span>
+                    {{ clue.hint }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Answer Options -->
+        <div class="options-section">
+            <h3>¿Qué objeto es?</h3>
+            <div class="options-grid">
+                <button *ngFor="let option of currentChallenge.options" class="option-btn"
+                    [class.selected]="selectedAnswer === option"
+                    [class.correct]="showFeedback && option === currentChallenge.correctAnswer"
+                    [class.wrong]="showFeedback && selectedAnswer === option && option !== currentChallenge.correctAnswer"
+                    [disabled]="showFeedback" (click)="selectAnswer(option)">
+                    {{ option }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Feedback -->
+        <div class="feedback-area" *ngIf="showFeedback">
+            <div class="feedback-box" [class.correct]="feedbackCorrect" [class.wrong]="!feedbackCorrect">
+                <span class="material-symbols-rounded">
+                    {{ feedbackCorrect ? 'check_circle' : 'cancel' }}
+                </span>
+                <p *ngIf="feedbackCorrect">¡Correcto! El robot aprendió a reconocer: {{ currentChallenge.correctAnswer
+                    }}</p>
+                <p *ngIf="!feedbackCorrect">Incorrecto. Intenta con otra opción.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Victory Screen -->
+    <div class="overlay victory-screen" *ngIf="levelCompleted">
+        <span class="material-symbols-rounded victory-icon">emoji_events</span>
+        <h3>¡Entrenamiento Completado!</h3>
+        <p>Has enseñado al robot a reconocer imágenes usando características visuales.</p>
+        <button class="finish-btn" (click)="finishLevel()">
+            <span class="material-symbols-rounded">star</span>
+            TERMINAR NIVEL
+        </button>
+    </div>
+
+    <!-- Educational Footer -->
+    <div class="educational-footer" *ngIf="gameStarted">
+        <h3>Concepto técnico: Reconocimiento de Imágenes</h3>
+        <p>
+            Las redes neuronales aprenden a reconocer objetos identificando <strong>características</strong> (features):
+            primero detectan bordes y colores simples, luego formas más complejas, y finalmente objetos completos.
+            ¡Tú acabas de simular este proceso!
+        </p>
+    </div>
+
+</div>

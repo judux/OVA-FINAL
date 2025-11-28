@@ -1,0 +1,179 @@
+#intro-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#ova-text {
+  font-size: 140px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  letter-spacing: -3px;
+}
+
+/* Overlay that shows the large OVA text centered */
+#ova-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(248,248,248,1) 0%, rgba(239,239,239,1) 100%);
+  z-index: 40;
+}
+
+#credits {
+  margin-bottom: 30px;
+  color: var(--text-dark);
+}
+
+/* keep credit paragraphs visible; use .credit-name for styling */
+
+.credit-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 36px;
+  margin: 12px 0 28px 0;
+  color: var(--text-dark);
+  font-weight: 400;
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.single-logo .combined-logo {
+  max-height: 160px;
+  width: auto;
+  object-fit: contain;
+  filter: none;
+}
+
+.university-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.university-logo:hover {
+  transform: scale(1.05);
+}
+
+.start-button {
+  padding: 16px 56px;
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #FFF244 0%, #FFE63B 100%);
+  color: #111;
+  border: 3px solid rgba(0,0,0,0.08);
+  border-radius: 28px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.24s;
+  box-shadow: 0 16px 46px rgba(0,0,0,0.18), 0 6px 18px rgba(255, 221, 90, 0.2) inset;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 30;
+  position: relative;
+}
+
+.start-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(244,164,96,0.22);
+}
+
+.start-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  #ova-text {
+    font-size: 72px;
+    margin-bottom: 20px;
+  }
+
+  #credits p {
+    font-size: 16px;
+  }
+
+  .university-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .start-button {
+    padding: 12px 36px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  #ova-text {
+    font-size: 48px;
+  }
+
+  .credit-name {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .logos {
+    gap: 12px;
+    align-items: center;
+  }
+
+  .logos img {
+    max-height: 72px;
+  }
+
+  .divider {
+    height: 80px;
+  }
+
+  .start-button {
+    padding: 12px 28px;
+    font-size: 15px;
+    border-radius: 999px;
+    box-shadow: 0 10px 26px rgba(244,164,96,0.18);
+  }
+}
+
+/* Initial hidden state for main content (revealed after overlay) */
+.content-inner {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.2s;
+  z-index: 10;
+}
+
+.content-inner.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Tweak credit name to match provided script look */
+.credit-name {
+  display: block;
+  font-family: 'Dancing Script', cursive;
+  font-size: 40px;
+  color: #111;
+  text-align: center;
+  margin-bottom: 22px;
+}

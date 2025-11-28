@@ -1,0 +1,57 @@
+<div class="content-wrapper">
+  <button class="back-button" (click)="goBack()">
+    <span class="material-symbols-rounded">arrow_back</span>
+    Atrás
+  </button>
+
+  <div class="content-container" *ngIf="level">
+    <div class="level-header">
+      <span class="level-icon material-symbols-rounded">{{ level.icon }}</span>
+      <h1 class="level-title">{{ level.title }}</h1>
+    </div>
+
+    <div class="content-area" [innerHTML]="safeContent"></div>
+
+    <div *ngIf="level.hasGame" class="game-section">
+      <!-- Games will be inserted here based on level ID -->
+      <app-game-level-1 *ngIf="levelId === 1" (completed)="onGameComplete()">
+      </app-game-level-1>
+
+      <app-game-level-2 *ngIf="levelId === 2" (completed)="onGameComplete()">
+      </app-game-level-2>
+
+      <app-game-level-3 *ngIf="levelId === 3" (completed)="onGameComplete()">
+      </app-game-level-3>
+
+      <app-game-level-4 *ngIf="levelId === 4" (completed)="onGameComplete()">
+      </app-game-level-4>
+
+      <app-game-level-6 *ngIf="levelId === 6" (completed)="onGameComplete()">
+      </app-game-level-6>
+
+      <app-game-level-7 *ngIf="levelId === 7" (completed)="onGameComplete()">
+      </app-game-level-7>
+
+      <app-game-level-8 *ngIf="levelId === 8" (completed)="onGameComplete()">
+      </app-game-level-8>
+
+      <app-game-level-9 *ngIf="levelId === 9" (completed)="onGameComplete()">
+      </app-game-level-9>
+
+      <app-game-classification *ngIf="levelId === 10" (completed)="onGameComplete()">
+      </app-game-classification>
+
+      <app-game-quiz *ngIf="levelId === 11" (completed)="onGameComplete()">
+      </app-game-quiz>
+
+      <!-- True/False games for other levels -->
+    </div>
+
+    <div *ngIf="!level.hasGame" class="completion-section">
+      <button class="complete-button" (click)="onGameComplete()">
+        <span class="material-symbols-rounded">check_circle</span>
+        Nivel Completado
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="game-container">
+  <h3>Completa la Secuencia</h3>
+  <p class="instructions">¿Cuál es el siguiente número?</p>
+
+  <div class="sequence-display">
+    <div *ngFor="let num of sequence" class="sequence-item">
+      {{ num }}
+    </div>
+  </div>
+
+  <div class="answers-grid">
+    <button
+      *ngFor="let answer of ['8', '9', '10', '12']"
+      class="answer-button"
+      [class.selected]="selectedAnswer === answer"
+      [class.correct]="showFeedback && answer === correctAnswer && selectedAnswer === answer"
+      [class.incorrect]="showFeedback && answer !== correctAnswer && selectedAnswer === answer"
+      (click)="selectAnswer(answer)"
+      [disabled]="showFeedback">
+      {{ answer }}
+    </button>
+  </div>
+
+  <div *ngIf="showFeedback" class="feedback">
+    <p *ngIf="isCorrect" class="success">¡Correcto! </p>
+    <p *ngIf="!isCorrect" class="error">Intenta de nuevo</p>
+  </div>
+</div>

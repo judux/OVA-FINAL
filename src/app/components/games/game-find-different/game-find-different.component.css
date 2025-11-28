@@ -1,0 +1,85 @@
+.game-container {
+  background-color: #f9f9f9;
+  padding: 25px;
+  border-radius: 8px;
+  border: 2px solid #ADADAD;
+}
+
+.game-container h3 {
+  color: #000000;
+  text-align: center;
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.instructions {
+  text-align: center;
+  color: #808080;
+  margin: 15px 0 25px;
+  font-weight: 500;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.option-card {
+  padding: 20px;
+  background-color: #FFFFFF;
+  border: 3px solid #ADADAD;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.option-card:hover {
+  border-color: #3498db;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.option-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #000000;
+}
+
+.option-card.selected {
+  border-color: #3498db;
+  background-color: #e8f4f8;
+}
+
+.option-card.correct {
+  background-color: #d4edda;
+  border-color: #27ae60;
+}
+
+.option-card.incorrect {
+  background-color: #f8d7da;
+  border-color: #e74c3c;
+}
+
+.feedback {
+  text-align: center;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.success {
+  color: #27ae60;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0;
+}
+
+.error {
+  color: #e74c3c;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0;
+}

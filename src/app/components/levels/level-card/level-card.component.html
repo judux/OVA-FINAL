@@ -1,0 +1,10 @@
+<div class="level-card" [ngClass]="'color-' + level.color" [class.locked]="!isUnlocked" (click)="onClick()">
+  <div class="level-icon">
+    <span class="material-symbols-rounded">{{ level.icon }}</span>
+  </div>
+  <h3 class="level-title">{{ level.title }}</h3>
+  <p class="level-description">{{ level.description }}</p>
+  <div class="lock-icon" *ngIf="!isUnlocked">
+    <span class="material-symbols-rounded">lock</span>
+  </div>
+</div>

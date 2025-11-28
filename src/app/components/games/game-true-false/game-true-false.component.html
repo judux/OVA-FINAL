@@ -1,0 +1,41 @@
+<div class="game-container">
+  <div class="question-counter">Pregunta {{ currentQuestion + 1 }}/{{ questions.length }}</div>
+  
+  <div class="question-text">{{ questions[currentQuestion]?.question }}</div>
+  
+  <div class="button-group">
+    <button 
+      class="answer-button true-button"
+      [ngClass]="getButtonClass(true)"
+      (click)="selectAnswer(true)"
+      [disabled]="answered">
+      <span class="material-symbols-rounded">check_circle</span>
+      Verdadero
+    </button>
+    
+    <button 
+      class="answer-button false-button"
+      [ngClass]="getButtonClass(false)"
+      (click)="selectAnswer(false)"
+      [disabled]="answered">
+      <span class="material-symbols-rounded">cancel</span>
+      Falso
+    </button>
+  </div>
+
+  <div *ngIf="answered && !finished" class="feedback">
+    <p *ngIf="isCorrect" class="correct-text"> ¡Correcto!</p>
+    <p *ngIf="!isCorrect" class="incorrect-text"> Respuesta incorrecta</p>
+  </div>
+
+  <div *ngIf="finished" class="results">
+    <h3>Resultados</h3>
+    <p class="score">{{ correctAnswers }}/{{ questions.length }} preguntas correctas</p>
+    <p *ngIf="correctAnswers >= Math.ceil(questions.length / 2)" class="passed">
+      ¡Pasaste el desafío! 
+    </p>
+    <p *ngIf="correctAnswers < Math.ceil(questions.length / 2)" class="failed">
+      Necesitas {{ Math.ceil(questions.length / 2) }} respuestas correctas. Intenta de nuevo.
+    </p>
+  </div>
+</div>

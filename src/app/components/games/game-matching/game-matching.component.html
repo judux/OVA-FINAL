@@ -1,0 +1,35 @@
+<div class="game-container">
+  <h3>Empareja los Conceptos</h3>
+  <p class="instructions">Conecta cada término con su definición correcta</p>
+
+  <div class="matching-container">
+    <div class="cards-column">
+      <h4>Términos</h4>
+      <div *ngFor="let card of leftCards" 
+           class="card"
+           [class.matched]="card.matched"
+           [class.selected]="selectedLeft === card.id"
+           (click)="selectLeft(card.id)">
+        {{ card.text }}
+      </div>
+    </div>
+
+    <div class="cards-column">
+      <h4>Definiciones</h4>
+      <div *ngFor="let card of rightCards"
+           class="card"
+           [class.matched]="card.matched"
+           [class.selected]="selectedRight === card.id"
+           (click)="selectRight(card.id)">
+        {{ card.text }}
+      </div>
+    </div>
+  </div>
+
+  <div class="progress">
+    <p>Parejas encontradas: {{ matchedPairs }}/{{ totalPairs }}</p>
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="(matchedPairs / totalPairs) * 100"></div>
+    </div>
+  </div>
+</div>

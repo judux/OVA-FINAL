@@ -1,0 +1,74 @@
+<div class="game-container">
+
+  <div class="game-header">
+    <h2>Clasificador Ninja</h2>
+    <p class="educational-intro">
+      Los filtros de correo usan Machine Learning para separar el SPAM (correo basura) de los correos importantes.
+      ¡Tú eres el filtro! Elimina solo el SPAM.
+    </p>
+  </div>
+
+  <div class="game-stats" *ngIf="gameActive || levelCompleted">
+    <div class="stat-box">
+      <span class="label">Puntos</span>
+      <span class="value">{{ score }} / {{ targetScore }}</span>
+    </div>
+    <div class="stat-box">
+      <span class="label">Tiempo</span>
+      <span class="value">{{ timeLeft }}s</span>
+    </div>
+  </div>
+
+  <div class="game-area" #gameArea>
+    <!-- Start Screen -->
+    <div class="overlay start-screen" *ngIf="!gameActive && !levelCompleted">
+      <div class="icon-group">
+        <span>💰</span><span>💊</span><span>🎰</span>
+      </div>
+      <h3>Misión: Eliminar el SPAM</h3>
+      <p>Haz clic en los correos basura (dinero, pastillas, casinos) para eliminarlos.</p>
+      <p class="warning">¡No borres los correos importantes! (📧)</p>
+      <button class="start-btn" (click)="startGame()">
+        <span class="material-symbols-rounded">play_arrow</span>
+        COMENZAR MISIÓN
+      </button>
+    </div>
+
+    <!-- Game Over Screen (Time's up) -->
+    <div class="overlay game-over-screen" *ngIf="!gameActive && !levelCompleted && timeLeft <= 0">
+      <h3>¡Tiempo Agotado!</h3>
+      <p>Conseguiste {{ score }} puntos.</p>
+      <button class="retry-btn" (click)="startGame()">
+        <span class="material-symbols-rounded">replay</span>
+        INTENTAR DE NUEVO
+      </button>
+    </div>
+
+    <!-- Victory Screen -->
+    <div class="overlay victory-screen" *ngIf="levelCompleted">
+      <span class="material-symbols-rounded victory-icon">emoji_events</span>
+      <h3>¡Misión Cumplida!</h3>
+      <p>Has entrenado al filtro de SPAM correctamente.</p>
+      <button class="finish-btn" (click)="finishLevel()">
+        <span class="material-symbols-rounded">star</span>
+        TERMINAR NIVEL
+      </button>
+    </div>
+
+    <!-- Falling Items -->
+    <div *ngFor="let item of items" class="falling-item" [class.cut]="item.isCut" [style.left.%]="item.x"
+      [style.top.%]="item.y" [style.transform]="'rotate(' + item.rotation + 'deg)'" (click)="onItemClick(item)">
+      {{ item.emoji }}
+      <div class="slash-effect" *ngIf="item.isCut"></div>
+    </div>
+  </div>
+
+  <div class="educational-footer">
+    <h3>Concepto técnico: Clasificación Supervisada</h3>
+    <p>
+      En la vida real, los algoritmos aprenden con millones de ejemplos de "SPAM" y "NO SPAM".
+      Tú acabas de actuar como un clasificador supervisado tomando decisiones rápidas basadas en el contenido.
+    </p>
+  </div>
+
+</div>

@@ -1,0 +1,21 @@
+<div class="game-container">
+  <h3>Encuentra la Diferencia</h3>
+  <p class="instructions">¿Cuál de las opciones es diferente?</p>
+
+  <div class="options-grid">
+    <div
+      *ngFor="let option of options"
+      class="option-card"
+      [class.selected]="selectedOption === option.id"
+      [class.correct]="showFeedback && option.isDifferent && selectedOption === option.id"
+      [class.incorrect]="showFeedback && !option.isDifferent && selectedOption === option.id"
+      (click)="selectOption(option.id)">
+      <p>{{ option.text }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="showFeedback" class="feedback">
+    <p *ngIf="isCorrect" class="success">¡Correcto! </p>
+    <p *ngIf="!isCorrect" class="error">Intenta de nuevo</p>
+  </div>
+</div>

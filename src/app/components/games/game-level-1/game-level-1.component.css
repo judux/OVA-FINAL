@@ -1,0 +1,392 @@
+.game-container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Mission Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    text-align: center;
+    padding: 20px;
+}
+
+.mission-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.overlay h3 {
+    font-size: 28px;
+    color: #2C3E50;
+    margin-bottom: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.overlay p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 12px;
+    max-width: 500px;
+}
+
+.overlay .instruction {
+    color: #4A90E2 !important;
+    font-weight: 600;
+    margin-bottom: 24px !important;
+}
+
+.start-btn {
+    background: #4A90E2;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    font-family: 'Poppins', sans-serif;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);
+    background: #357abd;
+}
+
+.activity-section {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 2px solid #eee;
+    transition: all 0.3s ease;
+}
+
+.activity-section.completed {
+    border-color: #4CAF50;
+    background: #f9fff9;
+}
+
+.activity-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.activity-badge {
+    width: 32px;
+    height: 32px;
+    background: #2C3E50;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+}
+
+.activity-section.completed .activity-badge {
+    background: #4CAF50;
+}
+
+h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #2C3E50;
+}
+
+.educational-text {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.instruction {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Pattern Grid */
+.pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+.pattern-item {
+    aspect-ratio: 1;
+    background: #f5f5f5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.pattern-item:hover {
+    background: #e0e0e0;
+    transform: scale(1.05);
+}
+
+.pattern-item.success {
+    background: #4CAF50;
+    color: white;
+    animation: pulse 0.5s;
+}
+
+.pattern-item.error {
+    background: #ff5252;
+    color: white;
+    animation: shake 0.4s;
+}
+
+/* Captcha Grid */
+.captcha-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+.captcha-item {
+    aspect-ratio: 1;
+    background: #fff;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.captcha-item:hover {
+    border-color: #aaa;
+}
+
+.captcha-item.solved {
+    border-color: #4CAF50;
+    background: #e8f5e9;
+}
+
+.captcha-item.error {
+    border-color: #ff5252;
+    background: #ffebee;
+    animation: shake 0.4s;
+}
+
+.check-mark {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: #4CAF50;
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Classification */
+.classification-area {
+    text-align: center;
+}
+
+.target-item {
+    font-size: 64px;
+    margin-bottom: 24px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.class-btn {
+    padding: 12px 24px;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 24px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.class-btn:hover {
+    border-color: #4A90E2;
+    color: #4A90E2;
+    transform: translateY(-2px);
+}
+
+.class-btn.correct {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+}
+
+.class-btn.wrong {
+    background: #ff5252;
+    border-color: #ff5252;
+    color: white;
+    animation: shake 0.4s;
+}
+
+/* Feedback */
+.feedback {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #4CAF50;
+    font-weight: 500;
+    animation: slideDown 0.3s ease-out;
+}
+
+.check-icon {
+    font-size: 24px;
+}
+
+/* Completion Area */
+.completion-area {
+    text-align: center;
+    margin-top: 20px;
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.finish-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    font-family: 'Poppins', sans-serif;
+}
+
+.finish-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    background: #43a047;
+}
+
+.educational-footer {
+    background: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Animations */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
